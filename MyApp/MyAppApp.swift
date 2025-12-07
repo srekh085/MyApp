@@ -26,6 +26,9 @@ struct MyAppApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .task {
+                    _ = await NotificationManager.shared.requestPermissions()
+                }
         }
         .modelContainer(sharedModelContainer)
     }
